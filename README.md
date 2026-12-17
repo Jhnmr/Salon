@@ -74,3 +74,7 @@ y [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 - [ ] Conectar los paneles de cliente, estilista y administrador con la API
 - [ ] Pagos en línea y notificaciones push
 - [ ] Más pruebas de la API
+
+## Licencia
+
+Código privado. Todos los derechos reservados: se puede ver como muestra de trabajo, pero no copiar ni usar sin permiso. Ver [LICENSE](LICENSE).
