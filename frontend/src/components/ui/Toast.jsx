@@ -10,7 +10,7 @@ const Toast = ({
   message,
   duration = 5000,
   onClose,
-  position = 'top-right',
+  position: _position = 'top-right',
 }) => {
   const [isVisible, setIsVisible] = useState(true);
 

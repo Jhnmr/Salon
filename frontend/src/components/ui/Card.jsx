@@ -8,7 +8,7 @@ import PropTypes from 'prop-types';
 const Card = ({
   children,
   variant = 'flat',
-  padding = 'md',
+  padding = 'none',
   onClick,
   className = '',
   ...props
@@ -37,7 +37,7 @@ const Card = ({
 
   return (
     <div
-      className={`${baseStyles} ${className}`}
+      className={`${baseStyles} ${paddingStyles[padding] ?? ''} ${className}`}
       onClick={onClick}
       {...props}
     >

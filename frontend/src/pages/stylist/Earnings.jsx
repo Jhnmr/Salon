@@ -17,6 +17,7 @@ const StylistEarnings = () => {
   });
 
   const [transactions, setTransactions] = useState([]);
+  // eslint-disable-next-line no-unused-vars -- pendiente: indicador de carga
   const [isLoading, setIsLoading] = useState(true);
   const [timeRange, setTimeRange] = useState('month');
 

@@ -4,6 +4,8 @@ import path from 'path'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // En GitHub Pages el sitio vive en /Salon/ (VITE_BASE=/Salon/ en el workflow).
+  base: process.env.VITE_BASE || '/',
   plugins: [react()],
 
   // Path aliases

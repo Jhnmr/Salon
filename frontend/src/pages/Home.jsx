@@ -56,7 +56,7 @@ const Home = () => {
               Connect with top-rated stylists and book your next appointment in minutes
             </p>
             <div className="flex justify-center space-x-4">
-              <Link to="/client/book-appointment">
+              <Link to="/client/book">
                 <Button variant="primary" size="lg">
                   Book Now
                 </Button>

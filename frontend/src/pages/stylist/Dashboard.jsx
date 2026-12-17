@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { useReservations } from '../../contexts/ReservationContext';
 import { Card, Button, Badge, Loader } from '../../components/ui';
-import { formatDate, formatCurrency, formatTime } from '../../utils/formatters';
+import { formatCurrency, formatTime } from '../../utils/formatters';
 
 /**
  * Stylist Dashboard Page

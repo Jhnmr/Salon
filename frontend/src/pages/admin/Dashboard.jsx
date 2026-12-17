@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Card, Badge, Button } from '../../components/ui';
-import { formatCurrency, formatDate } from '../../utils/formatters';
+import { formatCurrency } from '../../utils/formatters';
 
 /**
  * Admin Dashboard Page
  * Main dashboard for administrators with KPIs and analytics
  */
 const AdminDashboard = () => {
-  const [stats, setStats] = useState({
+  const [stats] = useState({
     revenue: 45230.50,
     appointments: 342,
     newClients: 28,

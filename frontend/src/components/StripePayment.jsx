@@ -18,8 +18,11 @@ import { Button } from './ui';
  * @param {Function} onSuccess - Callback when payment succeeds (paymentMethod) => void
  * @param {Function} onError - Callback when payment fails (error) => void
  */
+// eslint-disable-next-line no-unused-vars -- pendiente: onError al conectar Stripe Elements
 const StripePayment = ({ amount, currency = 'USD', onSuccess, onError }) => {
+  // eslint-disable-next-line no-unused-vars -- pendiente: estado del pago con Stripe Elements
   const [isProcessing, setIsProcessing] = useState(false);
+  // eslint-disable-next-line no-unused-vars -- pendiente: errores de Stripe Elements
   const [paymentError, setPaymentError] = useState(null);
 
   const stripePublicKey = import.meta.env.VITE_STRIPE_PUBLIC_KEY;
