@@ -6,7 +6,7 @@
  * Install: npm install @react-google-maps/api
  */
 
-import { useState, useCallback, useMemo } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 /**
@@ -21,6 +21,7 @@ import { useNavigate } from 'react-router-dom';
  */
 const GoogleMap = ({ markers = [], center, zoom = 12, height = '400px', onMarkerClick }) => {
   const navigate = useNavigate();
+  // eslint-disable-next-line no-unused-vars -- pendiente: ventana de información del marcador
   const [selectedMarker, setSelectedMarker] = useState(null);
 
   // TODO: Check if @react-google-maps/api is installed

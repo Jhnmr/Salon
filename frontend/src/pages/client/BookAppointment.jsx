@@ -6,7 +6,7 @@ import { Card, Button, Input, Badge, Loader } from '../../components/ui';
 import StripePayment from '../../components/StripePayment';
 import * as servicesService from '../../services/services.service';
 import * as stylistsService from '../../services/stylists.service';
-import { formatCurrency, formatDate } from '../../utils/formatters';
+import { formatCurrency } from '../../utils/formatters';
 
 /**
  * Book Appointment Page
@@ -15,7 +15,7 @@ import { formatCurrency, formatDate } from '../../utils/formatters';
 const BookAppointment = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { cart, addService, setStylist, setDateTime, setNotes, clearCart, getTotalPrice, getTotalDuration } = useCart();
+  const { addService, setStylist, setDateTime, setNotes, clearCart, getTotalPrice, getTotalDuration } = useCart();
   const { createReservation } = useReservations();
 
   const [currentStep, setCurrentStep] = useState(1);
@@ -39,7 +39,6 @@ const BookAppointment = () => {
   const [appointmentNotes, setAppointmentNotes] = useState('');
 
   // Step 5: Payment (placeholder)
-  const [paymentMethod, setPaymentMethod] = useState('card');
 
   const totalSteps = 5;
 

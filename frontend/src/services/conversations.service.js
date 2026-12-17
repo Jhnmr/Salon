@@ -14,12 +14,8 @@ import { get, post, patch, del } from './api';
  * @returns {Promise<Object>} Conversations list with pagination
  */
 export const getConversations = async (filters = {}) => {
-  try {
-    const response = await get('/conversations', { params: filters });
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+  const response = await get('/conversations', { params: filters });
+  return response.data;
 };
 
 /**
@@ -28,12 +24,8 @@ export const getConversations = async (filters = {}) => {
  * @returns {Promise<Object>} Conversation data with participants
  */
 export const getConversation = async (id) => {
-  try {
-    const response = await get(`/conversations/${id}`);
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+  const response = await get(`/conversations/${id}`);
+  return response.data;
 };
 
 /**
@@ -43,15 +35,11 @@ export const getConversation = async (id) => {
  * @returns {Promise<Object>} Created conversation
  */
 export const createConversation = async (recipientId, message = null) => {
-  try {
-    const data = { recipient_id: recipientId };
-    if (message) data.message = message;
+  const data = { recipient_id: recipientId };
+  if (message) data.message = message;
 
-    const response = await post('/conversations', data);
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+  const response = await post('/conversations', data);
+  return response.data;
 };
 
 /**
@@ -62,14 +50,10 @@ export const createConversation = async (recipientId, message = null) => {
  * @returns {Promise<Object>} Messages with pagination
  */
 export const getMessages = async (conversationId, page = 1, perPage = 50) => {
-  try {
-    const response = await get(`/conversations/${conversationId}/messages`, {
-      params: { page, per_page: perPage },
-    });
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+  const response = await get(`/conversations/${conversationId}/messages`, {
+    params: { page, per_page: perPage },
+  });
+  return response.data;
 };
 
 /**
@@ -80,26 +64,22 @@ export const getMessages = async (conversationId, page = 1, perPage = 50) => {
  * @returns {Promise<Object>} Sent message
  */
 export const sendMessage = async (conversationId, message, attachments = []) => {
-  try {
-    if (attachments.length > 0) {
-      // Send with attachments using FormData
-      const formData = new FormData();
-      formData.append('message', message);
-      attachments.forEach((file, index) => {
-        formData.append(`attachments[${index}]`, file);
-      });
+  if (attachments.length > 0) {
+    // Send with attachments using FormData
+    const formData = new FormData();
+    formData.append('message', message);
+    attachments.forEach((file, index) => {
+      formData.append(`attachments[${index}]`, file);
+    });
 
-      const response = await post(`/conversations/${conversationId}/messages`, formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      });
-      return response.data;
-    } else {
-      // Send text-only message
-      const response = await post(`/conversations/${conversationId}/messages`, { message });
-      return response.data;
-    }
-  } catch (error) {
-    throw error;
+    const response = await post(`/conversations/${conversationId}/messages`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+    return response.data;
+  } else {
+    // Send text-only message
+    const response = await post(`/conversations/${conversationId}/messages`, { message });
+    return response.data;
   }
 };
 
@@ -109,12 +89,8 @@ export const sendMessage = async (conversationId, message, attachments = []) => 
  * @returns {Promise<Object>} Updated conversation
  */
 export const markAsRead = async (conversationId) => {
-  try {
-    const response = await patch(`/conversations/${conversationId}/read`);
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+  const response = await patch(`/conversations/${conversationId}/read`);
+  return response.data;
 };
 
 /**
@@ -124,12 +100,8 @@ export const markAsRead = async (conversationId) => {
  * @returns {Promise<Object>} Updated message
  */
 export const markMessageAsRead = async (conversationId, messageId) => {
-  try {
-    const response = await patch(`/conversations/${conversationId}/messages/${messageId}/read`);
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+  const response = await patch(`/conversations/${conversationId}/messages/${messageId}/read`);
+  return response.data;
 };
 
 /**
@@ -138,11 +110,7 @@ export const markMessageAsRead = async (conversationId, messageId) => {
  * @returns {Promise<void>}
  */
 export const deleteConversation = async (conversationId) => {
-  try {
-    await del(`/conversations/${conversationId}`);
-  } catch (error) {
-    throw error;
-  }
+  await del(`/conversations/${conversationId}`);
 };
 
 /**
@@ -152,11 +120,7 @@ export const deleteConversation = async (conversationId) => {
  * @returns {Promise<void>}
  */
 export const deleteMessage = async (conversationId, messageId) => {
-  try {
-    await del(`/conversations/${conversationId}/messages/${messageId}`);
-  } catch (error) {
-    throw error;
-  }
+  await del(`/conversations/${conversationId}/messages/${messageId}`);
 };
 
 /**
@@ -164,12 +128,8 @@ export const deleteMessage = async (conversationId, messageId) => {
  * @returns {Promise<Object>} Unread count
  */
 export const getUnreadCount = async () => {
-  try {
-    const response = await get('/conversations/unread-count');
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+  const response = await get('/conversations/unread-count');
+  return response.data;
 };
 
 /**
@@ -178,14 +138,10 @@ export const getUnreadCount = async () => {
  * @returns {Promise<Object>} Search results
  */
 export const searchConversations = async (query) => {
-  try {
-    const response = await get('/conversations/search', {
-      params: { q: query },
-    });
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+  const response = await get('/conversations/search', {
+    params: { q: query },
+  });
+  return response.data;
 };
 
 /**
@@ -194,12 +150,8 @@ export const searchConversations = async (query) => {
  * @returns {Promise<Object>} Updated conversation
  */
 export const muteConversation = async (conversationId) => {
-  try {
-    const response = await patch(`/conversations/${conversationId}/mute`);
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+  const response = await patch(`/conversations/${conversationId}/mute`);
+  return response.data;
 };
 
 /**
@@ -208,12 +160,8 @@ export const muteConversation = async (conversationId) => {
  * @returns {Promise<Object>} Updated conversation
  */
 export const unmuteConversation = async (conversationId) => {
-  try {
-    const response = await patch(`/conversations/${conversationId}/unmute`);
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+  const response = await patch(`/conversations/${conversationId}/unmute`);
+  return response.data;
 };
 
 /**

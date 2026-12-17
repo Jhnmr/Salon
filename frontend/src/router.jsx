@@ -4,15 +4,19 @@
  */
 
 import { createBrowserRouter, Navigate } from 'react-router-dom';
+import PublicLayout from './components/public/PublicLayout';
 import ProtectedRoute, { PublicOnlyRoute } from './components/ProtectedRoute';
 
 // Layouts
-// TODO: Import actual layout components when created
-const MainLayout = ({ children }) => <div className="min-h-screen">{children}</div>;
+// Sitio público (inicio, servicios, galería, contacto y páginas de detalle)
+const MainLayout = PublicLayout;
 const DashboardLayout = ({ children }) => <div className="min-h-screen">{children}</div>;
 
 // Import actual page components
-import HomePage from './pages/Home';
+import HomePage from './pages/public/Home';
+import PublicServicesPage from './pages/public/Services';
+import GalleryPage from './pages/public/Gallery';
+import ContactPage from './pages/public/Contact';
 import LoginPage from './pages/auth/Login';
 import RegisterPage from './pages/auth/Register';
 import ForgotPasswordPage from './pages/auth/ForgotPassword';
@@ -45,9 +49,6 @@ import AdminServicesPage from './pages/admin/Services';
 import AdminReportsPage from './pages/admin/Reports';
 
 // Placeholder components for pages not yet created
-const GalleryPage = () => <div className="p-8"><h1 className="text-3xl font-bold">Gallery</h1></div>;
-const AboutPage = () => <div className="p-8"><h1 className="text-3xl font-bold">About Us</h1></div>;
-const ContactPage = () => <div className="p-8"><h1 className="text-3xl font-bold">Contact</h1></div>;
 const MessagesPage = () => <div className="p-8"><h1 className="text-3xl font-bold">Messages</h1></div>;
 const PaymentHistoryPage = () => <div className="p-8"><h1 className="text-3xl font-bold">Payment History</h1></div>;
 const StylistClientsPage = () => <div className="p-8"><h1 className="text-3xl font-bold">My Clients</h1></div>;
@@ -88,17 +89,20 @@ const router = createBrowserRouter([
     element: <MainLayout><StylistProfilePage /></MainLayout>,
   },
   {
-    path: '/gallery',
+    path: '/servicios',
+    element: <MainLayout><PublicServicesPage /></MainLayout>,
+  },
+  {
+    path: '/galeria',
     element: <MainLayout><GalleryPage /></MainLayout>,
   },
   {
-    path: '/about',
-    element: <MainLayout><AboutPage /></MainLayout>,
-  },
-  {
-    path: '/contact',
+    path: '/contacto',
     element: <MainLayout><ContactPage /></MainLayout>,
   },
+  { path: '/gallery', element: <Navigate to="/galeria" replace /> },
+  { path: '/about', element: <Navigate to="/" replace /> },
+  { path: '/contact', element: <Navigate to="/contacto" replace /> },
 
   // Public-Only Routes (redirect if authenticated)
   {
@@ -351,6 +355,6 @@ const router = createBrowserRouter([
     path: '*',
     element: <NotFoundPage />,
   },
-]);
+], { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' });
 
 export default router;

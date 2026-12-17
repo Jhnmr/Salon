@@ -12,6 +12,7 @@ const StylistSchedule = () => {
   const { user } = useAuth();
   const { reservations, fetchReservations, confirmReservation, completeReservation, isLoading } = useReservations();
 
+  // eslint-disable-next-line no-unused-vars -- pendiente: vista mensual
   const [viewMode, setViewMode] = useState('week'); // 'week' or 'month'
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [showAppointmentModal, setShowAppointmentModal] = useState(false);

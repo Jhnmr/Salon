@@ -19,7 +19,7 @@ const StylistProfile = () => {
     try {
       const data = await stylistsService.getStylist(id);
       setStylist(data);
-    } catch (error) {
+    } catch {
       // Mock data
       setStylist({
         id,
@@ -70,7 +70,7 @@ const StylistProfile = () => {
               <Button
                 variant="primary"
                 size="lg"
-                onClick={() => navigate('/client/book-appointment', { state: { stylist } })}
+                onClick={() => navigate('/client/book', { state: { stylist } })}
               >
                 Book Appointment
               </Button>

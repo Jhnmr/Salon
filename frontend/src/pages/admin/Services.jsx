@@ -68,7 +68,7 @@ const AdminServices = () => {
           <Table
             columns={columns}
             data={services}
-            actions={(row) => (
+            actions={() => (
               <div className="flex space-x-2">
                 <Button variant="secondary" size="sm">Edit</Button>
                 <Button variant="danger" size="sm">Delete</Button>

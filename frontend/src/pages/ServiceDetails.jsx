@@ -122,7 +122,7 @@ const ServiceDetails = () => {
               variant="primary"
               size="lg"
               fullWidth
-              onClick={() => navigate('/client/book-appointment', { state: { service } })}
+              onClick={() => navigate('/client/book', { state: { service } })}
             >
               Book This Service
             </Button>

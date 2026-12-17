@@ -7,6 +7,10 @@ export default {
   darkMode: 'class', // Enable dark mode via class strategy
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+      },
       // Custom Colors
       colors: {
         // Primary - Purple shades

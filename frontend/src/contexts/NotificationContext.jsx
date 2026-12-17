@@ -17,6 +17,7 @@ export const NotificationProvider = ({ children }) => {
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [isConnected, setIsConnected] = useState(false);
+  // eslint-disable-next-line no-unused-vars -- pendiente: conexión WebSocket
   const [socket, setSocket] = useState(null);
 
   /**
@@ -187,6 +188,7 @@ export const NotificationProvider = ({ children }) => {
    * Handle WebSocket message
    * Placeholder for actual WebSocket implementation
    */
+  // eslint-disable-next-line no-unused-vars -- pendiente: conexión WebSocket
   const handleSocketMessage = useCallback((message) => {
     try {
       const data = typeof message === 'string' ? JSON.parse(message) : message;

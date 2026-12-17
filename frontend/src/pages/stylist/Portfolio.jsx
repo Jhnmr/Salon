@@ -8,6 +8,7 @@ import * as postsService from '../../services/posts.service';
  */
 const StylistPortfolio = () => {
   const [posts, setPosts] = useState([]);
+  // eslint-disable-next-line no-unused-vars -- pendiente: indicador de carga
   const [isLoading, setIsLoading] = useState(true);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [selectedPost, setSelectedPost] = useState(null);

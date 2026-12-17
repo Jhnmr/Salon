@@ -13,19 +13,15 @@ import { saveAccessToken, saveRefreshToken, saveUser, clearAuthData } from '../u
  * @returns {Promise<Object>} User data and tokens
  */
 export const login = async (email, password) => {
-  try {
-    const response = await post('/auth/login', { email, password });
-    const { user, access_token, refresh_token } = response.data;
+  const response = await post('/auth/login', { email, password });
+  const { user, access_token, refresh_token } = response.data;
 
-    // Save tokens and user data to localStorage
-    saveAccessToken(access_token);
-    saveRefreshToken(refresh_token);
-    saveUser(user);
+  // Save tokens and user data to localStorage
+  saveAccessToken(access_token);
+  saveRefreshToken(refresh_token);
+  saveUser(user);
 
-    return { user, access_token, refresh_token };
-  } catch (error) {
-    throw error;
-  }
+  return { user, access_token, refresh_token };
 };
 
 /**
@@ -40,19 +36,15 @@ export const login = async (email, password) => {
  * @returns {Promise<Object>} User data and tokens
  */
 export const register = async (userData) => {
-  try {
-    const response = await post('/auth/register', userData);
-    const { user, access_token, refresh_token } = response.data;
+  const response = await post('/auth/register', userData);
+  const { user, access_token, refresh_token } = response.data;
 
-    // Save tokens and user data to localStorage
-    saveAccessToken(access_token);
-    saveRefreshToken(refresh_token);
-    saveUser(user);
+  // Save tokens and user data to localStorage
+  saveAccessToken(access_token);
+  saveRefreshToken(refresh_token);
+  saveUser(user);
 
-    return { user, access_token, refresh_token };
-  } catch (error) {
-    throw error;
-  }
+  return { user, access_token, refresh_token };
 };
 
 /**
@@ -98,12 +90,8 @@ export const refreshToken = async (refreshToken) => {
  * @returns {Promise<Object>} Success message
  */
 export const forgotPassword = async (email) => {
-  try {
-    const response = await post('/auth/forgot-password', { email });
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+  const response = await post('/auth/forgot-password', { email });
+  return response.data;
 };
 
 /**
@@ -114,16 +102,12 @@ export const forgotPassword = async (email) => {
  * @returns {Promise<Object>} Success message
  */
 export const resetPassword = async (token, password, passwordConfirmation) => {
-  try {
-    const response = await post('/auth/reset-password', {
-      token,
-      password,
-      password_confirmation: passwordConfirmation,
-    });
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+  const response = await post('/auth/reset-password', {
+    token,
+    password,
+    password_confirmation: passwordConfirmation,
+  });
+  return response.data;
 };
 
 /**
@@ -131,17 +115,13 @@ export const resetPassword = async (token, password, passwordConfirmation) => {
  * @returns {Promise<Object>} User data
  */
 export const getCurrentUser = async () => {
-  try {
-    const response = await get('/auth/user'); // Fixed: changed from /auth/me to /auth/user
-    const { user } = response.data;
+  const response = await get('/auth/user'); // Fixed: changed from /auth/me to /auth/user
+  const { user } = response.data;
 
-    // Update user data in localStorage
-    saveUser(user);
+  // Update user data in localStorage
+  saveUser(user);
 
-    return user;
-  } catch (error) {
-    throw error;
-  }
+  return user;
 };
 
 /**
@@ -150,17 +130,13 @@ export const getCurrentUser = async () => {
  * @returns {Promise<Object>} Updated user data
  */
 export const updateProfile = async (userData) => {
-  try {
-    const response = await post('/auth/profile', userData);
-    const { user } = response.data;
+  const response = await post('/auth/profile', userData);
+  const { user } = response.data;
 
-    // Update user data in localStorage
-    saveUser(user);
+  // Update user data in localStorage
+  saveUser(user);
 
-    return user;
-  } catch (error) {
-    throw error;
-  }
+  return user;
 };
 
 /**
@@ -171,16 +147,12 @@ export const updateProfile = async (userData) => {
  * @returns {Promise<Object>} Success message
  */
 export const changePassword = async (currentPassword, newPassword, newPasswordConfirmation) => {
-  try {
-    const response = await post('/auth/change-password', {
-      current_password: currentPassword,
-      new_password: newPassword,
-      new_password_confirmation: newPasswordConfirmation,
-    });
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+  const response = await post('/auth/change-password', {
+    current_password: currentPassword,
+    new_password: newPassword,
+    new_password_confirmation: newPasswordConfirmation,
+  });
+  return response.data;
 };
 
 /**
@@ -189,12 +161,8 @@ export const changePassword = async (currentPassword, newPassword, newPasswordCo
  * @returns {Promise<Object>} Success message
  */
 export const verifyEmail = async (token) => {
-  try {
-    const response = await post('/auth/verify-email', { token });
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+  const response = await post('/auth/verify-email', { token });
+  return response.data;
 };
 
 /**
@@ -202,12 +170,8 @@ export const verifyEmail = async (token) => {
  * @returns {Promise<Object>} Success message
  */
 export const resendVerificationEmail = async () => {
-  try {
-    const response = await post('/auth/resend-verification');
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+  const response = await post('/auth/resend-verification');
+  return response.data;
 };
 
 export default {
